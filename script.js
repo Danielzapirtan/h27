@@ -128,7 +128,7 @@ yup.addEventListener("click", (event) => {
   event.preventDefault();
   let year = yearEl.innerHTML;
   year++;
-  if (year < 2027)
+  if (year > 2027)
     year = 2027;
   yearEl.innerHTML = `${year}`;
   renderCalendar();
@@ -152,6 +152,8 @@ mup.addEventListener("click", (event) => {
   if (month > 12) { 
     month = 1;
     year++;
+  if (year > 2027)
+    year = 2027;
   }
   monthEl.innerHTML = `${month}`;
   yearEl.innerHTML = `${year}`;
