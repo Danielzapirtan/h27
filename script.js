@@ -21,24 +21,24 @@ function getTura() {
 const tura = getTura();
 
 const holidays = [
-    [ 1, 1 ],
-    [ 1, 2 ],
-    [ 1, 6 ],
-    [ 1, 7 ],
-    [ 1, 8 ],
-    [ 4, 30 ],
-    [ 5, 1 ],
-    [ 5, 2 ],
-    [ 5, 3 ],
-    [ 6, 1 ],
-    [ 6, 20 ],
-    [ 6, 21 ],
-    [ 8, 15 ],
-    [ 11, 29 ],
-    [ 11, 30 ],
-    [ 12, 1 ],
-    [ 12, 25 ],
-    [ 12, 26 ]
+    [ 1, 1],
+    [ 1, 2],
+    [ 1, 6],
+    [ 1, 7],
+    [ 1, 8],
+    [ 4, 30],
+    [ 5, 1],
+    [ 5, 2],
+    [ 5, 3],
+    [ 6, 1],
+    [ 6, 20],
+    [ 6, 21],
+    [ 8, 15],
+    [ 11, 29],
+    [ 11, 30],
+    [ 12, 1],
+    [ 12, 25],
+    [ 12, 26]
 ];
 
 function isWorkDay(date) {
@@ -87,7 +87,9 @@ function renderCalendar() {
     for (let wday = 0; wday < 7; wday++) {
       const day = week * 7 + wday - firstDay + 1;
       let wDay = 3;
+      let inm = false;
       if (day >= 1 && day <= daysInMonth) {
+        inm = true;
         const then1 = Temporal.PlainDate.from({year: year, month: month, day: day});
         wDay = isWorkDay(then1);
       }
@@ -96,13 +98,13 @@ function renderCalendar() {
       let fg;
       if (wday > 4) {
 	    fg = "red";
-      } else {
-        const date1 = [ month, day ];
-        let found = false;
+      } else if (inm) {
+        found = false;
         holidays.forEach((holiday) => {
-            if (date1[0] === holiday[0])
-            if (date1[1] === holiday[1]) {
-                fg = "#ede";
+            const holiDate = Temporal.PlainDate.from({ year: 2027, month: holiday[0], day: holiday[1]});
+            const then2 = Temporal.PlainDate.from({year: 2027, month: month, day: day});
+            if (then2.equals(holiDate)) {
+                fg = "#e4a";
                 found = true;
             }
         });
@@ -126,6 +128,8 @@ yup.addEventListener("click", (event) => {
   event.preventDefault();
   let year = yearEl.innerHTML;
   year++;
+  if (year < 2027)
+    year = 2027;
   yearEl.innerHTML = `${year}`;
   renderCalendar();
 });
@@ -134,8 +138,8 @@ ydown.addEventListener("click", (event) => {
   event.preventDefault();
   let year = yearEl.innerHTML;
   year--;
-  if (year < 2026)
-    year = 2026;
+  if (year < 2027)
+    year = 2027;
   yearEl.innerHTML = `${year}`;
   renderCalendar();
 });
@@ -162,8 +166,8 @@ mdown.addEventListener("click", (event) => {
   if (month < 1) {
     month = 12;
     year--;
-    if (year < 2026) {
-      year = 2026;
+    if (year < 2027) {
+      year = 2027;
       month = 1;
     }
   }
