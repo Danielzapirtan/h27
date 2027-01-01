@@ -97,7 +97,7 @@ function renderCalendar() {
       if (wday > 4)
 	    fg = "red";
       else if ({ month, day, } in holidays)
-        fg = "darkolive";
+        fg = "olive";
       else
 	    fg = "#111";
       if (day < 1 || day > daysInMonth)
