@@ -1,20 +1,25 @@
 <!doctype html>
-<html>
+<html lang="ro">
 <head>
-<title>Grafic</title>
-<meta name="viewport" content="width=device-width initial-scale=1.0">
-<meta charset="utf-8">
-<style>
-.container {
-    height: 210mm;
-    width: 297mm;
-    margin-left: 10mm;
-    margin-top: 20mm;
-}
-</style>
+  <title>Calendar ture</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-</div>
+  <h1>Calendar ture</h1>
+  <div>
+  Anul:
+  <button id="ydown">-</button>
+  <span id="year">2027</span>
+  <button id="yup">+</button>
+  Luna:
+  <button id="mdown">-</button>
+  <span id="month">1</span>
+  <button id="mup">+</button>
+  </div>
+  <div style="height: 4vw;"></div>
+  <div class="calendarcontainer" id="calendarcontainer"></div>
+  <script src="script.js"></script>
 </body>
 </html>
