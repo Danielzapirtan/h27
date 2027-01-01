@@ -21,24 +21,24 @@ function getTura() {
 const tura = getTura();
 
 const holidays = [
-    { 1, 1, },
-    { 1, 2, },
-    { 1, 6, },
-    { 1, 7, },
-    { 1, 8, },
-    { 4, 30, },
-    { 5, 1, },
-    { 5, 2, },
-    { 5, 3, },
-    { 6, 1, },
-    { 6, 20, },
-    { 6, 21, },
-    { 8, 15, },
-    { 11, 29, },
-    { 11, 30, },
-    { 12, 1, },
-    { 12, 25, },
-    { 12, 26, },
+    [ 1, 1, ],
+    [ 1, 2, ],
+    [ 1, 6, ],
+    [ 1, 7, ],
+    [ 1, 8, ],
+    [ 4, 30, ],
+    [ 5, 1, ],
+    [ 5, 2, ],
+    [ 5, 3, ],
+    [ 6, 1, ],
+    [ 6, 20, ],
+    [ 6, 21, ],
+    [ 8, 15, ],
+    [ 11, 29, ],
+    [ 11, 30, ],
+    [ 12, 1, ],
+    [ 12, 25, ],
+    [ 12, 26, ],
 ];
 
 function isWorkDay(date) {
@@ -97,7 +97,7 @@ function renderCalendar() {
       if (wday > 4)
 	    fg = "red";
       else {
-        const date1 = { month, day, };
+        const date1 = [ month, day, ];
         let found = false;
         holidays.forEach((holiday) => {
             if (date1 === holiday) {
