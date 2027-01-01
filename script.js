@@ -96,10 +96,18 @@ function renderCalendar() {
       let fg;
       if (wday > 4)
 	    fg = "red";
-      else if ({ month, day, } in holidays)
-        fg = "olive";
-      else
-	    fg = "#111";
+      else {
+        const date1 = { month, day, };
+        let found = false;
+        holidays.forEach((holiday) => {
+            if (date1 === holiday) {
+                fg = #f29;
+                found = true;
+            }
+        });
+        if (!found)
+            fg = #111;
+      }
       if (day < 1 || day > daysInMonth)
 	    addCell(row, "#222", "#fff", ``);
       else
