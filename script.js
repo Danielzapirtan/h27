@@ -8,8 +8,8 @@ const mdown = document.getElementById("mdown");
 
 const nowDate = Temporal.Now.plainDateISO();
 
-yearEl.value = nowDate.year;
-monthEl.value = nowDate.month;
+yearEl.innerHTML = `${nowDate.year}`;
+monthEl.innerHTML = `${nowDate.month}`;
 
 function getTura() {
   const url = window.location.search;
@@ -21,24 +21,24 @@ function getTura() {
 const tura = getTura();
 
 const holidays = [
-    [ 1, 1, ],
-    [ 1, 2, ],
-    [ 1, 6, ],
-    [ 1, 7, ],
-    [ 1, 8, ],
-    [ 4, 30, ],
-    [ 5, 1, ],
-    [ 5, 2, ],
-    [ 5, 3, ],
-    [ 6, 1, ],
-    [ 6, 20, ],
-    [ 6, 21, ],
-    [ 8, 15, ],
-    [ 11, 29, ],
-    [ 11, 30, ],
-    [ 12, 1, ],
-    [ 12, 25, ],
-    [ 12, 26, ],
+    [ 1, 1 ],
+    [ 1, 2 ],
+    [ 1, 6 ],
+    [ 1, 7 ],
+    [ 1, 8 ],
+    [ 4, 30 ],
+    [ 5, 1 ],
+    [ 5, 2 ],
+    [ 5, 3 ],
+    [ 6, 1 ],
+    [ 6, 20 ],
+    [ 6, 21 ],
+    [ 8, 15 ],
+    [ 11, 29 ],
+    [ 11, 30 ],
+    [ 12, 1 ],
+    [ 12, 25 ],
+    [ 12, 26 ]
 ];
 
 function isWorkDay(date) {
@@ -94,19 +94,21 @@ function renderCalendar() {
       const sc = [ "lightgreen", "lightblue", "lightyellow", "lightyellow", ];
       const bg = sc[wDay];
       let fg;
-      if (wday > 4)
+      if (wday > 4) {
 	    fg = "red";
-      else {
-        const date1 = [ month, day, ];
+      } else {
+        const date1 = [ month, day ];
         let found = false;
         holidays.forEach((holiday) => {
-            if (date1 === holiday) {
-                fg = #f29;
+            if (date1[0] === holiday[0])
+            if (date1[1] === holiday[1]) {
+                fg = "#ede";
                 found = true;
             }
         });
-        if (!found)
-            fg = #111;
+        if (!found) {
+            fg = "#111";
+        }
       }
       if (day < 1 || day > daysInMonth)
 	    addCell(row, "#222", "#fff", ``);
